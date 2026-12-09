@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Deutsch Grammatik-Spickzettel</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one narrow reading column, sticky tab bar, each tab = tables + small rule cards */
+:root {
+  --bg: #f5f6f9;
+  --surface: #ffffff;
+  --ink: #1a2030;
+  --muted: #5b6478;
+  --line: #d9dde6;
+  --head: #eef0f5;
+  --accent: #2f4ac0;
+  --accent-soft: #e7ecfd;
+  --e: #2b8a3e;     /* -e */
+  --en: #c92a2a;    /* -en */
+  --sig: #1864ab;   /* signal endings */
+  --hl: #a3480c;    /* verb parts */
+  --ok-bg: #e5f4e9;
+  --bad-bg: #fcebeb;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12151d; --surface: #1a1f2a; --ink: #e6e9f0; --muted: #9aa3b5; --line: #2e3545; --head: #222838;
+  --accent: #8ea2ff; --accent-soft: #232c4d; --e: #69db7c; --en: #ff8787; --sig: #74c0fc; --hl: #ffa94d; --ok-bg: #1b3324; --bad-bg: #3a1f23; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #12151d; --surface: #1a1f2a; --ink: #e6e9f0; --muted: #9aa3b5; --line: #2e3545; --head: #222838;
+  --accent: #8ea2ff; --accent-soft: #232c4d; --e: #69db7c; --en: #ff8787; --sig: #74c0fc; --hl: #ffa94d; --ok-bg: #1b3324; --bad-bg: #3a1f23; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.5 var(--f-body); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 920px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 48px; }
+
+header h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.8rem, 4.5vw, 2.6rem); line-height: 1.1; margin: 0 0 6px; text-wrap: balance; letter-spacing: -0.02em; }
+header p { margin: 0; color: var(--muted); }
+
+nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); margin: 20px 0 8px; padding-block: 8px; border-bottom: 1px solid var(--line); display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+nav button { font: 600 0.95rem var(--f-body); color: var(--muted); background: transparent; border: 1px solid transparent; border-radius: 999px; padding: 6px 14px; cursor: pointer; white-space: nowrap; }
+nav button:hover { color: var(--ink); border-color: var(--line); }
+nav button[aria-selected="true"] { background: var(--accent); color: var(--bg); }
+nav button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+section { display: grid; gap: 14px; }
+h2 { font-family: var(--f-display); font-weight: 600; font-size: 1.3rem; margin: 18px 0 0; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+h2 small { font: 400 0.9rem var(--f-body); color: var(--muted); }
+h3 { font-size: 1rem; margin: 0 0 6px; }
+p { margin: 0; }
+.note { color: var(--muted); font-size: 0.92rem; }
+
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+th { background: var(--head); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.03em; text-transform: uppercase; color: var(--muted); }
+td:first-child { font-weight: 600; color: var(--muted); }
+td.wrap-ok { white-space: normal; }
+
+.e  { color: var(--e);  font-weight: 700; }
+.en { color: var(--en); font-weight: 700; }
+.s  { color: var(--sig); font-weight: 700; }
+.v  { color: var(--hl); font-weight: 700; }
+.ex { font-style: italic; color: var(--muted); }
+code { font: 500 0.88em var(--f-mono); background: var(--head); padding: 1px 5px; border-radius: 4px; }
+
+.key { background: var(--accent-soft); border-radius: 8px; padding: 12px 14px; }
+.key p + p { margin-top: 4px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-width: 0; }
+.card ul { margin: 0; padding-left: 18px; }
+.card li + li { margin-top: 2px; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.9rem; color: var(--muted); }
+
+.search { display: flex; gap: 8px; align-items: center; }
+.search input { flex: 1; min-width: 0; font: 1rem var(--f-body); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.empty { padding: 10px; color: var(--muted); }
+
+/* Quiz */
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 12px; font: 600 0.9rem var(--f-body); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.qcard { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 14px; }
+.qmeta { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.bar { height: 6px; background: var(--head); border-radius: 3px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); transition: width .2s; }
+.qtext { font-size: 1.25rem; line-height: 1.45; }
+.gap { display: inline-block; min-width: 3.5ch; border-bottom: 2px solid var(--accent); text-align: center; color: var(--accent); }
+.answer { display: flex; gap: 8px; flex-wrap: wrap; }
+.answer input { flex: 1; min-width: 0; font: 1.05rem var(--f-body); padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.btn { font: 600 1rem var(--f-body); padding: 9px 18px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg); cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:focus-visible, .opt:focus-visible, .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.opts { display: grid; gap: 8px; }
+.opt { text-align: left; font: 1.05rem var(--f-body); padding: 10px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:disabled { cursor: default; }
+.opt.right { border-color: var(--e); background: var(--ok-bg); }
+.opt.wrong { border-color: var(--en); background: var(--bad-bg); }
+.fb { border-radius: 8px; padding: 10px 14px; display: grid; gap: 4px; }
+.fb.ok { background: var(--ok-bg); }
+.fb.bad { background: var(--bad-bg); }
+.fb strong.okt { color: var(--e); }
+.fb strong.badt { color: var(--en); }
+.score { font-family: var(--f-display); font-weight: 800; font-size: 2.6rem; line-height: 1; }
+.review { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.review li { border-left: 3px solid var(--en); padding: 4px 10px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Übungen */
+.tokens { display: flex; flex-wrap: wrap; gap: 8px; min-height: 48px; align-content: flex-start; }
+.built { border: 2px dashed var(--line); border-radius: 8px; padding: 8px; }
+.tok { font: 600 1.05rem var(--f-body); padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+.built .tok { background: var(--accent-soft); border-color: var(--accent); }
+.tok:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.fields label { display: grid; gap: 4px; font-size: 0.9rem; color: var(--muted); }
+.fields input, .cell input { font: 1.05rem var(--f-body); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); min-width: 0; }
+.cell { white-space: nowrap; }
+.cell input { width: 4.2ch; padding: 4px 6px; text-align: center; margin: 0 1px; }
+.cell input.right, .fields input.right { border-color: var(--e); background: var(--ok-bg); }
+.cell input.wrong, .fields input.wrong { border-color: var(--en); background: var(--bad-bg); }
+.fix { color: var(--en); font-weight: 700; font-size: 0.85rem; margin-left: 4px; }
+.big { font-family: var(--f-display); font-weight: 800; font-size: 2rem; line-height: 1.1; }
+
+/* Übersetzungs-Bubble */
+.tr { position: fixed; z-index: 20; width: max-content; max-width: min(340px, calc(100vw - 32px)); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.18); padding: 10px 12px; display: grid; gap: 8px; font-size: 0.95rem; }
+.tr-top { display: flex; justify-content: space-between; gap: 10px; align-items: start; }
+.tr-src { font-weight: 700; color: var(--accent); overflow-wrap: anywhere; }
+.tr-x { background: none; border: 0; color: var(--muted); font-size: 1.3rem; line-height: 1; cursor: pointer; padding: 0 2px; }
+.tr-out { font-size: 1.05rem; overflow-wrap: anywhere; }
+.tr-out:empty { display: none; }
+.tr-out .note { font-size: 0.88rem; margin-top: 2px; }
+.tr-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.tr-row .btn { padding: 6px 12px; font-size: 0.9rem; }
+.tr select { font: inherit; font-size: 0.9rem; padding: 5px 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.tr label { display: flex; gap: 4px; align-items: center; color: var(--muted); font-size: 0.85rem; cursor: pointer; }
+.tip { margin-top: 8px; font-size: 0.9rem; color: var(--muted); }
+
+@media (prefers-reduced-motion: no-preference) { section:not([hidden]) { animation: fade .18s ease-out; } }
+@keyframes fade { from { opacity: .4; } to { opacity: 1; } }
+</style>
+
+<div class="wrap">
+<header>
+  <h1>Deutsch Grammatik-Spickzettel</h1>
+  <p>Adjektivendungen, Konjugation und alle Zeiten – kurz und ohne Ballast.</p>
+  <p class="tip">Tipp: Markiere ein Wort oder einen Satz, um die Übersetzung zu sehen.</p>
+</header>
+
+<div class="tr" id="tr" role="dialog" aria-label="Übersetzung" hidden>
+  <div class="tr-top"><span class="tr-src" id="trsrc"></span><button class="tr-x" id="trx" aria-label="Schließen">×</button></div>
+  <div class="tr-out" id="trout" dir="auto" aria-live="polite"></div>
+  <div class="tr-row">
+    <button class="btn" id="trgo">Übersetzen</button>
+    <select id="trlang" aria-label="Sprache">
+      <option value="English">English</option>
+      <option value="French">Français</option>
+      <option value="Arabic">العربية</option>
+    </select>
+    <label for="trauto"><input type="checkbox" id="trauto"> automatisch</label>
+  </div>
+</div>
+
+<nav role="tablist" aria-label="Themen">
+  <button role="tab" id="t-endungen" data-tab="endungen">Adjektivendungen</button>
+  <button role="tab" id="t-praesens" data-tab="praesens">Präsens</button>
+  <button role="tab" id="t-vergangenheit" data-tab="vergangenheit">Vergangenheit</button>
+  <button role="tab" id="t-futur" data-tab="futur">Futur</button>
+  <button role="tab" id="t-ueberblick" data-tab="ueberblick">Alle Zeiten</button>
+  <button role="tab" id="t-quiz" data-tab="quiz">Quiz</button>
+  <button role="tab" id="t-uebungen" data-tab="uebungen">Übungen</button>
+</nav>
+
+<!-- ============ ADJEKTIVENDUNGEN ============ -->
+<section id="endungen" role="tabpanel">
+  <div class="key">
+    <p><strong>Grundidee:</strong> Genus/Kasus muss einmal sichtbar sein. Zeigt der Artikel es, bekommt das Adjektiv nur <span class="e">-e</span> oder <span class="en">-en</span>. Fehlt das Signal, übernimmt das Adjektiv die Endung von der/die/das (<span class="s">-er, -es, -em</span>).</p>
+  </div>
+  <div class="legend"><span><span class="e">-e</span></span><span><span class="en">-en</span></span><span><span class="s">Signal-Endung</span></span></div>
+
+  <h2>1 · Nach bestimmtem Artikel <small>dieser, jeder, welcher … · Plural: alle, beide, keine, meine</small></h2>
+  <div class="tbl"><table>
+    <tr><th></th><th>mask.</th><th>neutr.</th><th>fem.</th><th>Plural</th></tr>
+    <tr><td>Nom.</td><td>der gut<span class="e">e</span> Mann</td><td>das gut<span class="e">e</span> Kind</td><td>die gut<span class="e">e</span> Frau</td><td>die gut<span class="en">en</span> Leute</td></tr>
+    <tr><td>Akk.</td><td>den gut<span class="en">en</span> Mann</td><td>das gut<span class="e">e</span> Kind</td><td>die gut<span class="e">e</span> Frau</td><td>die gut<span class="en">en</span> Leute</td></tr>
+    <tr><td>Dat.</td><td>dem gut<span class="en">en</span> Mann</td><td>dem gut<span class="en">en</span> Kind</td><td>der gut<span class="en">en</span> Frau</td><td>den gut<span class="en">en</span> Leuten</td></tr>
+    <tr><td>Gen.</td><td>des gut<span class="en">en</span> Mannes</td><td>des gut<span class="en">en</span> Kindes</td><td>der gut<span class="en">en</span> Frau</td><td>der gut<span class="en">en</span> Leute</td></tr>
+  </table></div>
+  <p class="note">Nur 5× <span class="e">-e</span> (Nom. Sg. + Akk. f/n), sonst <span class="en">-en</span>.</p>
+
+  <h2>2 · Nach unbestimmtem Artikel <small>kein, mein, dein, sein, ihr, unser, euer</small></h2>
+  <div class="tbl"><table>
+    <tr><th></th><th>mask.</th><th>neutr.</th><th>fem.</th><th>Plural</th></tr>
+    <tr><td>Nom.</td><td>ein gut<span class="s">er</span> Mann</td><td>ein gut<span class="s">es</span> Kind</td><td>eine gut<span class="e">e</span> Frau</td><td>keine gut<span class="en">en</span> Leute</td></tr>
+    <tr><td>Akk.</td><td>einen gut<span class="en">en</span> Mann</td><td>ein gut<span class="s">es</span> Kind</td><td>eine gut<span class="e">e</span> Frau</td><td>keine gut<span class="en">en</span> Leute</td></tr>
+    <tr><td>Dat.</td><td>einem gut<span class="en">en</span> Mann</td><td>einem gut<span class="en">en</span> Kind</td><td>einer gut<span class="en">en</span> Frau</td><td>keinen gut<span class="en">en</span> Leuten</td></tr>
+    <tr><td>Gen.</td><td>eines gut<span class="en">en</span> Mannes</td><td>eines gut<span class="en">en</span> Kindes</td><td>einer gut<span class="en">en</span> Frau</td><td>keiner gut<span class="en">en</span> Leute</td></tr>
+  </table></div>
+  <p class="note">Wie Tabelle 1, nur dort wo <em>ein</em> keine Endung hat: <span class="s">-er</span> (m Nom.), <span class="s">-es</span> (n Nom./Akk.).</p>
+
+  <h2>3 · Ohne Artikel <small>auch nach Zahlen, viele, einige, wenige, mehrere, etwas, viel</small></h2>
+  <div class="tbl"><table>
+    <tr><th></th><th>mask.</th><th>neutr.</th><th>fem.</th><th>Plural</th></tr>
+    <tr><td>Nom.</td><td>gut<span class="s">er</span> Wein</td><td>gut<span class="s">es</span> Brot</td><td>gut<span class="e">e</span> Milch</td><td>gut<span class="e">e</span> Freunde</td></tr>
+    <tr><td>Akk.</td><td>gut<span class="en">en</span> Wein</td><td>gut<span class="s">es</span> Brot</td><td>gut<span class="e">e</span> Milch</td><td>gut<span class="e">e</span> Freunde</td></tr>
+    <tr><td>Dat.</td><td>gut<span class="s">em</span> Wein</td><td>gut<span class="s">em</span> Brot</td><td>gut<span class="s">er</span> Milch</td><td>gut<span class="en">en</span> Freunden</td></tr>
+    <tr><td>Gen.</td><td>gut<span class="en">en</span> Weins ⚠</td><td>gut<span class="en">en</span> Brotes ⚠</td><td>gut<span class="s">er</span> Milch</td><td>gut<span class="s">er</span> Freunde</td></tr>
+  </table></div>
+  <p class="note">⚠ Gen. m/n: <span class="en">-en</span>, weil das Nomen schon -(e)s hat: <span class="ex">trotz starken Regens</span>.</p>
+
+  <h2>Sonderfälle</h2>
+  <div class="cards">
+    <div class="card"><h3>Mehrere Adjektive</h3><ul><li>Gleiche Endung: <span class="ex">mit einem netten, jungen Kollegen</span></li></ul></div>
+    <div class="card"><h3>alle vs. viele</h3><ul><li><strong>alle, beide</strong> → -en: <span class="ex">alle neuen Studenten</span></li><li><strong>viele, einige, Zahlen</strong> → stark: <span class="ex">viele neue Studenten</span></li></ul></div>
+    <div class="card"><h3>Schreibung</h3><ul><li>dunkel → <span class="ex">dunkle</span>, teuer → <span class="ex">teure</span>, hoch → <span class="ex">hohe</span></li></ul></div>
+    <div class="card"><h3>Keine Endung</h3><ul><li>Prädikativ: <span class="ex">Das Auto ist neu.</span></li><li><span class="ex">lila, rosa</span> · Städte: <span class="ex">der Berliner Dom</span></li></ul></div>
+    <div class="card"><h3>Nominalisiert</h3><ul><li><span class="ex">der Deutsche – ein Deutscher</span></li><li><span class="ex">etwas Neues, nichts Gutes</span> · aber <span class="ex">alles Gute</span></li></ul></div>
+    <div class="card"><h3>Gilt auch für</h3><ul><li>Komparativ/Superlativ: <span class="ex">ein größeres Haus</span></li><li>Partizipien: <span class="ex">das schlafende Kind</span></li></ul></div>
+  </div>
+</section>
+
+<!-- ============ PRÄSENS ============ -->
+<section id="praesens" role="tabpanel" hidden>
+  <h2>Regelmäßige Endungen</h2>
+  <div class="tbl"><table>
+    <tr><th></th><th>Endung</th><th>machen</th><th>arbeiten <small>(-t/-d + e)</small></th><th>heißen <small>(s/ß/z)</small></th></tr>
+    <tr><td>ich</td><td><span class="v">-e</span></td><td>mach<span class="v">e</span></td><td>arbeit<span class="v">e</span></td><td>heiß<span class="v">e</span></td></tr>
+    <tr><td>du</td><td><span class="v">-st</span></td><td>mach<span class="v">st</span></td><td>arbeit<span class="v">est</span></td><td>heiß<span class="v">t</span></td></tr>
+    <tr><td>er/sie/es</td><td><span class="v">-t</span></td><td>mach<span class="v">t</span></td><td>arbeit<span class="v">et</span></td><td>heiß<span class="v">t</span></td></tr>
+    <tr><td>wir</td><td><span class="v">-en</span></td><td>mach<span class="v">en</span></td><td>arbeit<span class="v">en</span></td><td>heiß<span class="v">en</span></td></tr>
+    <tr><td>ihr</td><td><span class="v">-t</span></td><td>mach<span class="v">t</span></td><td>arbeit<span class="v">et</span></td><td>heiß<span class="v">t</span></td></tr>
+    <tr><td>sie/Sie</td><td><span class="v">-en</span></td><td>mach<span class="v">en</span></td><td>arbeit<span class="v">en</span></td><td>heiß<span class="v">en</span></td></tr>
+  </table></div>
+
+  <h2>Vokalwechsel <small>nur bei du und er/sie/es</small></h2>
+  <div class="tbl"><table>
+    <tr><th>Wechsel</th><th>Beispiele</th><th>du</th><th>er/sie/es</th></tr>
+    <tr><td>e → i</td><td>sprechen, geben, helfen, nehmen, essen</td><td>sprichst, nimmst</td><td>spricht, nimmt</td></tr>
+    <tr><td>e → ie</td><td>sehen, lesen, empfehlen</td><td>siehst, liest</td><td>sieht, liest</td></tr>
+    <tr><td>a → ä</td><td>fahren, schlafen, tragen, fallen</td><td>fährst, schläfst</td><td>fährt, schläft</td></tr>
+    <tr><td>au → äu</td><td>laufen</td><td>läufst</td><td>läuft</td></tr>
+  </table></div>
+
+  <h2>Die wichtigsten Unregelmäßigen</h2>
+  <div class="tbl"><table>
+    <tr><th></th><th>sein</th><th>haben</th><th>werden</th><th>wissen</th></tr>
+    <tr><td>ich</td><td>bin</td><td>habe</td><td>werde</td><td>weiß</td></tr>
+    <tr><td>du</td><td>bist</td><td>hast</td><td>wirst</td><td>weißt</td></tr>
+    <tr><td>er/sie/es</td><td>ist</td><td>hat</td><td>wird</td><td>weiß</td></tr>
+    <tr><td>wir</td><td>sind</td><td>haben</td><td>werden</td><td>wissen</td></tr>
+    <tr><td>ihr</td><td>seid</td><td>habt</td><td>werdet</td><td>wisst</td></tr>
+    <tr><td>sie/Sie</td><td>sind</td><td>haben</td><td>werden</td><td>wissen</td></tr>
+  </table></div>
+
+  <h2>Modalverben <small>ich = er/sie/es, ohne Endung</small></h2>
+  <div class="tbl"><table>
+    <tr><th></th><th>können</th><th>müssen</th><th>dürfen</th><th>wollen</th><th>sollen</th><th>mögen</th><th>möchten</th></tr>
+    <tr><td>ich</td><td>kann</td><td>muss</td><td>darf</td><td>will</td><td>soll</td><td>mag</td><td>möchte</td></tr>
+    <tr><td>du</td><td>kannst</td><td>musst</td><td>darfst</td><td>willst</td><td>sollst</td><td>magst</td><td>möchtest</td></tr>
+    <tr><td>er/sie/es</td><td>kann</td><td>muss</td><td>darf</td><td>will</td><td>soll</td><td>mag</td><td>möchte</td></tr>
+    <tr><td>wir</td><td>können</td><td>müssen</td><td>dürfen</td><td>wollen</td><td>sollen</td><td>mögen</td><td>möchten</td></tr>
+    <tr><td>ihr</td><td>könnt</td><td>müsst</td><td>dürft</td><td>wollt</td><td>sollt</td><td>mögt</td><td>möchtet</td></tr>
+    <tr><td>sie/Sie</td><td>können</td><td>müssen</td><td>dürfen</td><td>wollen</td><td>sollen</td><td>mögen</td><td>möchten</td></tr>
+  </table></div>
+
+  <div class="cards">
+    <div class="card"><h3>Trennbare Verben</h3><ul><li>Präfix ans Satzende: <span class="ex">Ich <span class="v">rufe</span> dich morgen <span class="v">an</span>.</span></li><li>Betont: an-, auf-, aus-, ein-, mit-, vor-, zu-, zurück-</li></ul></div>
+    <div class="card"><h3>Untrennbar</h3><ul><li>be-, emp-, ent-, er-, ge-, miss-, ver-, zer-</li><li><span class="ex">Ich verstehe das nicht.</span></li></ul></div>
+    <div class="card"><h3>Präsens für Zukunft</h3><ul><li>Mit Zeitangabe reicht Präsens: <span class="ex">Morgen fahre ich nach Köln.</span></li></ul></div>
+  </div>
+</section>
+
+<!-- ============ VERGANGENHEIT ============ -->
+<section id="vergangenheit" role="tabpanel" hidden>
+  <div class="key">
+    <p><strong>Perfekt</strong> = gesprochen. <strong>Präteritum</strong> = geschrieben (Texte, Berichte, Geschichten).</p>
+    <p>Aber <em>sein, haben</em> und Modalverben auch gesprochen meist im Präteritum: <span class="ex">Ich war müde. Ich musste arbeiten.</span></p>
+  </div>
+
+  <h2>Präteritum</h2>
+  <div class="tbl"><table>
+    <tr><th></th><th>regelmäßig <small>-te-</small></th><th>stark <small>Vokalwechsel</small></th><th>sein</th><th>haben</th><th>werden</th><th>können</th></tr>
+    <tr><td>ich</td><td>mach<span class="v">te</span></td><td>ging</td><td>war</td><td>hatte</td><td>wurde</td><td>konnte</td></tr>
+    <tr><td>du</td><td>mach<span class="v">test</span></td><td>ging<span class="v">st</span></td><td>warst</td><td>hattest</td><td>wurdest</td><td>konntest</td></tr>
+    <tr><td>er/sie/es</td><td>mach<span class="v">te</span></td><td>ging</td><td>war</td><td>hatte</td><td>wurde</td><td>konnte</td></tr>
+    <tr><td>wir</td><td>mach<span class="v">ten</span></td><td>ging<span class="v">en</span></td><td>waren</td><td>hatten</td><td>wurden</td><td>konnten</td></tr>
+    <tr><td>ihr</td><td>mach<span class="v">tet</span></td><td>ging<span class="v">t</span></td><td>wart</td><td>hattet</td><td>wurdet</td><td>konntet</td></tr>
+    <tr><td>sie/Sie</td><td>mach<span class="v">ten</span></td><td>ging<span class="v">en</span></td><td>waren</td><td>hatten</td><td>wurden</td><td>konnten</td></tr>
+  </table></div>
+  <div class="cards">
+    <div class="card"><h3>Merke</h3><ul><li>ich = er/sie/es, immer gleich</li><li>-t/-d Stamm: arbeit<span class="v">ete</span>, red<span class="v">ete</span></li></ul></div>
+    <div class="card"><h3>Modalverben</h3><ul><li>Ohne Umlaut: konnte, musste, durfte, mochte</li><li>wollte, sollte</li></ul></div>
+    <div class="card"><h3>Mischverben</h3><ul><li>Vokalwechsel <em>und</em> -te: denken → dachte, bringen → brachte, kennen → kannte, wissen → wusste</li></ul></div>
+  </div>
+
+  <h2>Perfekt <small>haben/sein + Partizip II</small></h2>
+  <div class="tbl"><table>
+    <tr><th>Typ</th><th>Bildung</th><th>Beispiel</th></tr>
+    <tr><td>regelmäßig</td><td><code>ge- … -t</code></td><td>machen → <span class="v">ge</span>mach<span class="v">t</span></td></tr>
+    <tr><td>stark</td><td><code>ge- … -en</code> (oft Vokalwechsel)</td><td>schreiben → <span class="v">ge</span>schrieb<span class="v">en</span></td></tr>
+    <tr><td>trennbar</td><td><code>Präfix + ge + …</code></td><td>einkaufen → ein<span class="v">ge</span>kauft, anfangen → an<span class="v">ge</span>fangen</td></tr>
+    <tr><td>untrennbar</td><td>kein ge-</td><td>verstehen → verstanden, bezahlen → bezahlt</td></tr>
+    <tr><td>-ieren</td><td>kein ge-</td><td>studieren → studiert, telefonieren → telefoniert</td></tr>
+  </table></div>
+  <div class="cards">
+    <div class="card"><h3>Mit <span class="v">sein</span></h3><ul><li>Bewegung von A nach B: <span class="ex">gehen, fahren, fliegen, kommen</span></li><li>Zustandsänderung: <span class="ex">aufwachen, einschlafen, werden, sterben</span></li><li>Plus: <span class="ex">sein, bleiben, passieren</span></li></ul></div>
+    <div class="card"><h3>Mit <span class="v">haben</span></h3><ul><li>Alle anderen, auch alle mit Akkusativobjekt und alle reflexiven Verben</li><li><span class="ex">Ich habe mich gefreut.</span></li></ul></div>
+    <div class="card"><h3>Modalverb + Infinitiv</h3><ul><li>Doppelter Infinitiv: <span class="ex">Ich habe arbeiten müssen.</span></li><li>Alltag: lieber Präteritum <span class="ex">Ich musste arbeiten.</span></li></ul></div>
+  </div>
+
+  <h2>Plusquamperfekt <small>hatte/war + Partizip II</small></h2>
+  <div class="key">
+    <p>Vor einer anderen Vergangenheit: <span class="ex">Als ich ankam, <span class="v">war</span> der Zug schon <span class="v">abgefahren</span>.</span></p>
+    <p>Typisch mit <strong>nachdem</strong>: <span class="ex">Nachdem ich gegessen <span class="v">hatte</span>, ging ich spazieren.</span></p>
+  </div>
+
+  <h2>Starke & unregelmäßige Verben</h2>
+  <div class="search"><input id="verbsearch" type="search" placeholder="Verb suchen, z. B. nehmen" aria-label="Verb suchen"></div>
+  <div class="tbl"><table id="verbs">
+    <thead><tr><th>Infinitiv</th><th>er/sie/es</th><th>Präteritum</th><th>Perfekt</th></tr></thead>
+    <tbody></tbody>
+  </table><div class="empty" id="noverb" hidden>Kein Verb gefunden.</div></div>
+</section>
+
+<!-- ============ FUTUR ============ -->
+<section id="futur" role="tabpanel" hidden>
+  <h2>Futur I <small>werden + Infinitiv (am Ende)</small></h2>
+  <div class="tbl"><table>
+    <tr><th></th><th>werden</th><th>Beispiel</th></tr>
+    <tr><td>ich</td><td>werde</td><td>Ich <span class="v">werde</span> morgen <span class="v">anrufen</span>.</td></tr>
+    <tr><td>du</td><td>wirst</td><td>Du <span class="v">wirst</span> es <span class="v">schaffen</span>.</td></tr>
+    <tr><td>er/sie/es</td><td>wird</td><td>Es <span class="v">wird</span> bald <span class="v">regnen</span>.</td></tr>
+    <tr><td>wir</td><td>werden</td><td>Wir <span class="v">werden</span> umziehen.</td></tr>
+    <tr><td>ihr</td><td>werdet</td><td>Ihr <span class="v">werdet</span> sehen.</td></tr>
+    <tr><td>sie/Sie</td><td>werden</td><td>Sie <span class="v">werden</span> sich freuen.</td></tr>
+  </table></div>
+  <div class="cards">
+    <div class="card"><h3>Wann Futur I?</h3><ul><li>Vorhersage: <span class="ex">Es wird regnen.</span></li><li>Versprechen/Plan: <span class="ex">Ich werde dir helfen.</span></li><li>Vermutung (jetzt): <span class="ex">Er wird krank sein.</span> = wahrscheinlich</li></ul></div>
+    <div class="card"><h3>Oft reicht Präsens</h3><ul><li><span class="ex">Nächste Woche fliege ich nach Wien.</span></li><li>Futur klingt dann formeller oder betonter.</li></ul></div>
+    <div class="card"><h3>Mit Modalverb</h3><ul><li><span class="ex">Ich werde länger arbeiten müssen.</span></li><li>Nebensatz: <span class="ex">…, dass er kommen wird.</span></li></ul></div>
+  </div>
+
+  <h2>Futur II <small>werden + Partizip II + haben/sein</small></h2>
+  <div class="tbl"><table>
+    <tr><th>Gebrauch</th><th>Beispiel</th></tr>
+    <tr><td>abgeschlossen in der Zukunft</td><td class="wrap-ok">Bis Freitag <span class="v">werde</span> ich das Projekt <span class="v">beendet haben</span>.</td></tr>
+    <tr><td>Vermutung über Vergangenes</td><td class="wrap-ok">Er ist nicht da. Er <span class="v">wird</span> den Zug <span class="v">verpasst haben</span>.</td></tr>
+    <tr><td>mit sein</td><td class="wrap-ok">Sie <span class="v">wird</span> schon nach Hause <span class="v">gegangen sein</span>.</td></tr>
+  </table></div>
+  <p class="note">Im Alltag selten für die Zukunft; meist Perfekt + Zeitangabe: <span class="ex">Bis Freitag habe ich es fertig gemacht.</span></p>
+</section>
+
+<!-- ============ ÜBERBLICK ============ -->
+<section id="ueberblick" role="tabpanel" hidden>
+  <h2>Alle Zeiten auf einen Blick</h2>
+  <div class="tbl"><table>
+    <tr><th>Zeit</th><th>Bildung</th><th>machen (haben)</th><th>gehen (sein)</th></tr>
+    <tr><td>Präsens</td><td>Stamm + Endung</td><td>ich mache</td><td>ich gehe</td></tr>
+    <tr><td>Präteritum</td><td>-te / Vokalwechsel</td><td>ich machte</td><td>ich ging</td></tr>
+    <tr><td>Perfekt</td><td>haben/sein + Part. II</td><td>ich habe gemacht</td><td>ich bin gegangen</td></tr>
+    <tr><td>Plusquamperfekt</td><td>hatte/war + Part. II</td><td>ich hatte gemacht</td><td>ich war gegangen</td></tr>
+    <tr><td>Futur I</td><td>werden + Infinitiv</td><td>ich werde machen</td><td>ich werde gehen</td></tr>
+    <tr><td>Futur II</td><td>werden + Part. II + haben/sein</td><td>ich werde gemacht haben</td><td>ich werde gegangen sein</td></tr>
+  </table></div>
+
+  <h2>Satzklammer <small>konjugiertes Verb auf Position 2, Rest ans Ende</small></h2>
+  <div class="tbl"><table>
+    <tr><th>Pos. 1</th><th>Pos. 2</th><th>Mittelfeld</th><th>Ende</th></tr>
+    <tr><td>Gestern</td><td><span class="v">habe</span></td><td>ich lange</td><td><span class="v">gearbeitet</span>.</td></tr>
+    <tr><td>Morgen</td><td><span class="v">werde</span></td><td>ich früher</td><td><span class="v">aufstehen</span>.</td></tr>
+    <tr><td>Ich</td><td><span class="v">muss</span></td><td>heute noch</td><td><span class="v">einkaufen</span>.</td></tr>
+    <tr><td>Wir</td><td><span class="v">rufen</span></td><td>dich später</td><td><span class="v">an</span>.</td></tr>
+  </table></div>
+  <p class="note">Im Nebensatz (dass, weil, wenn …) steht das konjugierte Verb ganz am Ende: <span class="ex">…, weil ich lange gearbeitet <span class="v">habe</span>.</span></p>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="quiz" role="tabpanel" hidden>
+  <h2>Quiz <small>15 zufällige Fragen · Endungen ohne Bindestrich eintippen</small></h2>
+  <div class="chips" id="topics" role="group" aria-label="Thema wählen"></div>
+  <div id="quizbox"></div>
+</section>
+
+<!-- ============ ÜBUNGEN ============ -->
+<section id="uebungen" role="tabpanel" hidden>
+  <h2>Übungen</h2>
+  <div class="chips" id="acts" role="group" aria-label="Übung wählen">
+    <button class="chip" data-a="satz" aria-pressed="true">Satzbau</button>
+    <button class="chip" data-a="verb" aria-pressed="false">Verb-Trainer</button>
+    <button class="chip" data-a="tab" aria-pressed="false">Endungstabelle</button>
+  </div>
+  <div id="actbox"></div>
+</section>
+</div>
+
+<script>
+const VERBS = [
+  ["anfangen","fängt an","fing an","hat angefangen"],
+  ["bleiben","bleibt","blieb","ist geblieben"],
+  ["bringen","bringt","brachte","hat gebracht"],
+  ["denken","denkt","dachte","hat gedacht"],
+  ["empfehlen","empfiehlt","empfahl","hat empfohlen"],
+  ["essen","isst","aß","hat gegessen"],
+  ["fahren","fährt","fuhr","ist gefahren"],
+  ["fallen","fällt","fiel","ist gefallen"],
+  ["finden","findet","fand","hat gefunden"],
+  ["fliegen","fliegt","flog","ist geflogen"],
+  ["geben","gibt","gab","hat gegeben"],
+  ["gehen","geht","ging","ist gegangen"],
+  ["gewinnen","gewinnt","gewann","hat gewonnen"],
+  ["haben","hat","hatte","hat gehabt"],
+  ["halten","hält","hielt","hat gehalten"],
+  ["helfen","hilft","half","hat geholfen"],
+  ["kennen","kennt","kannte","hat gekannt"],
+  ["kommen","kommt","kam","ist gekommen"],
+  ["laufen","läuft","lief","ist gelaufen"],
+  ["lesen","liest","las","hat gelesen"],
+  ["liegen","liegt","lag","hat gelegen"],
+  ["nehmen","nimmt","nahm","hat genommen"],
+  ["rufen","ruft","rief","hat gerufen"],
+  ["schlafen","schläft","schlief","hat geschlafen"],
+  ["schreiben","schreibt","schrieb","hat geschrieben"],
+  ["schwimmen","schwimmt","schwamm","ist geschwommen"],
+  ["sehen","sieht","sah","hat gesehen"],
+  ["sein","ist","war","ist gewesen"],
+  ["sitzen","sitzt","saß","hat gesessen"],
+  ["sprechen","spricht","sprach","hat gesprochen"],
+  ["stehen","steht","stand","hat gestanden"],
+  ["sterben","stirbt","starb","ist gestorben"],
+  ["tragen","trägt","trug","hat getragen"],
+  ["treffen","trifft","traf","hat getroffen"],
+  ["trinken","trinkt","trank","hat getrunken"],
+  ["tun","tut","tat","hat getan"],
+  ["vergessen","vergisst","vergaß","hat vergessen"],
+  ["verlieren","verliert","verlor","hat verloren"],
+  ["verstehen","versteht","verstand","hat verstanden"],
+  ["waschen","wäscht","wusch","hat gewaschen"],
+  ["werden","wird","wurde","ist geworden"],
+  ["wissen","weiß","wusste","hat gewusst"],
+  ["ziehen","zieht","zog","hat/ist gezogen"]
+];
+const tbody = document.querySelector("#verbs tbody");
+tbody.innerHTML = VERBS.map(v =>
+  `<tr data-k="${v.join(" ").toLowerCase()}"><td>${v[0]}</td><td>${v[1]}</td><td>${v[2]}</td><td>${v[3].replace(/^(hat\/ist|hat|ist)/, '<span class="v">$1</span>')}</td></tr>`
+).join("");
+const search = document.getElementById("verbsearch");
+search.addEventListener("input", () => {
+  const q = search.value.trim().toLowerCase();
+  let shown = 0;
+  tbody.querySelectorAll("tr").forEach(tr => { const ok = !q || tr.dataset.k.includes(q); tr.hidden = !ok; if (ok) shown++; });
+  document.getElementById("noverb").hidden = shown > 0;
+});
+
+/* ---------- Quiz ---------- */
+// t: topic · q: sentence with ___ · a: accepted answers (fill) or index (with o = options) · x: short explanation
+const Q = [
+  // Adjektivendungen
+  {t:"end", q:"Ich trinke gern kalt___ Milch.", a:["e"], x:"Kein Artikel, feminin Akkusativ → -e."},
+  {t:"end", q:"Mit einem gut___ Freund war ich im Kino.", a:["en"], x:"Dativ nach einem → -en."},
+  {t:"end", q:"Das ist ein schön___ Haus.", a:["es"], x:"ein ohne Endung, neutral Nominativ → Signal -es."},
+  {t:"end", q:"Wir wohnen in einer klein___ Wohnung.", a:["en"], x:"Dativ nach einer → -en."},
+  {t:"end", q:"Der neu___ Kollege ist sehr nett.", a:["e"], x:"Nominativ Singular nach der → -e."},
+  {t:"end", q:"Ich habe den alt___ Film schon gesehen.", a:["en"], x:"Akkusativ maskulin nach den → -en."},
+  {t:"end", q:"Trotz stark___ Regens sind wir spazieren gegangen.", a:["en"], x:"Genitiv maskulin ohne Artikel → -en (Ausnahme, das Nomen hat schon -s)."},
+  {t:"end", q:"Bei schön___ Wetter fahren wir an den See.", a:["em"], x:"Kein Artikel, Dativ neutral → -em (wie dem)."},
+  {t:"end", q:"Viele jung___ Leute wohnen in diesem Viertel.", a:["e"], x:"Nach viele → stark, Plural Nominativ → -e."},
+  {t:"end", q:"Alle jung___ Leute waren auf der Party.", a:["en"], x:"Nach alle → wie bestimmter Artikel → -en."},
+  {t:"end", q:"Er ist ein sehr gut___ Lehrer.", a:["er"], x:"ein ohne Endung, maskulin Nominativ → Signal -er."},
+  {t:"end", q:"Sie kauft jeden Morgen frisch___ Brot.", a:["es"], x:"Kein Artikel, neutral Akkusativ → -es."},
+  {t:"end", q:"Das sind meine best___ Freunde.", a:["en"], x:"Plural nach meine → -en."},
+  {t:"end", q:"Ich wünsche dir alles Gut___!", a:["e"], x:"Nach alles → schwach → -e."},
+  {t:"end", q:"Hast du etwas Neu___ gehört?", a:["es"], x:"Nach etwas → stark, neutral → -es."},
+  {t:"end", q:"Zwei klein___ Kinder spielen im Garten.", a:["e"], x:"Nach Zahlen → stark, Plural Nominativ → -e."},
+  {t:"end", q:"Die Farbe deines neu___ Autos gefällt mir.", a:["en"], x:"Genitiv nach deines → -en."},
+  {t:"end", q:"Mein Nachbar ist ein Deutsch___.", a:["er"], x:"Nominalisiertes Adjektiv: ein Deutscher (wie ein guter Mann)."},
+  {t:"end", q:"Wir trinken heute französisch___ Wein.", a:["en"], x:"Kein Artikel, maskulin Akkusativ → -en."},
+  {t:"end", q:"Er hat mit groß___ Interesse zugehört.", a:["em"], x:"Kein Artikel, Dativ neutral → -em."},
+  {t:"end", q:"Sie trägt heute ein ___ Kleid.", o:["lila","lilanes","lilaes"], a:0, x:"lila und rosa bleiben ohne Endung."},
+  {t:"end", q:"Ich habe einen sehr ___ Mantel gekauft.", o:["teueren","teuren","teurem"], a:1, x:"teuer verliert das e: teuren."},
+  {t:"end", q:"Das ist ein ___ Gebäude.", o:["hoches","hohes","hoheres"], a:1, x:"hoch → hoh- mit Endung."},
+  {t:"end", q:"Wir sind in einem ___ Zimmer.", o:["dunkelen","dunklen","dunkeln"], a:1, x:"-el verliert das e: dunklen."},
+  // Präsens
+  {t:"pra", q:"Du ___ (sprechen) sehr gut Deutsch.", a:["sprichst"], x:"e → i bei du und er/sie/es."},
+  {t:"pra", q:"Er ___ (fahren) jeden Tag mit dem Rad.", a:["fährt","faehrt"], x:"a → ä bei du und er/sie/es."},
+  {t:"pra", q:"___ (haben) du heute Abend Zeit?", a:["hast"], x:"haben: ich habe, du hast, er hat."},
+  {t:"pra", q:"Sie ___ (lesen) gerade einen Roman.", a:["liest"], x:"e → ie: du liest, sie liest."},
+  {t:"pra", q:"Ihr ___ (arbeiten) wirklich zu viel.", a:["arbeitet"], x:"Stamm auf -t → e einfügen: ihr arbeitet."},
+  {t:"pra", q:"Er ___ (wissen) die Antwort nicht.", a:["weiß","weiss"], x:"wissen: ich weiß, er weiß (ohne -t)."},
+  {t:"pra", q:"Du ___ (dürfen) hier nicht parken.", a:["darfst"], x:"dürfen: ich darf, du darfst."},
+  {t:"pra", q:"Ich ___ (können) morgen leider nicht kommen.", a:["kann"], x:"Modalverb: ich = er, ohne Endung."},
+  {t:"pra", q:"Wann ___ (anfangen) der Film an?", a:["fängt","faengt"], x:"Trennbar + a → ä: der Film fängt … an."},
+  {t:"pra", q:"Ihr ___ (sein) heute aber früh dran.", a:["seid"], x:"sein: ihr seid (nicht seit!)."},
+  {t:"pra", q:"Er ___ (nehmen) immer den Bus.", a:["nimmt"], x:"nehmen: du nimmst, er nimmt."},
+  {t:"pra", q:"Du ___ (heißen) Anna, oder?", a:["heißt","heisst"], x:"Stamm auf ß: du heißt (kein extra s)."},
+  {t:"pra", q:"Was ___ (essen) du am liebsten?", a:["isst"], x:"essen: du isst, er isst."},
+  {t:"pra", q:"Meine Schwester ___ (werden) nächste Woche 30.", a:["wird"], x:"werden: du wirst, er/sie wird."},
+  {t:"pra", q:"Er ___ (laufen) jeden Morgen 5 Kilometer.", a:["läuft","laeuft"], x:"au → äu: er läuft."},
+  {t:"pra", q:"___ (mögen) du Kaffee?", a:["magst"], x:"mögen: ich mag, du magst."},
+  // Vergangenheit
+  {t:"ver", q:"Ich ___ heute sehr spät aufgewacht.", o:["bin","habe"], a:0, x:"Zustandsänderung → sein."},
+  {t:"ver", q:"Wir ___ den ganzen Tag gearbeitet.", o:["sind","haben"], a:1, x:"Keine Bewegung, keine Zustandsänderung → haben."},
+  {t:"ver", q:"Sie ___ gestern zu Hause geblieben.", o:["ist","hat"], a:0, x:"bleiben → immer sein."},
+  {t:"ver", q:"Er ___ sich über das Geschenk gefreut.", o:["ist","hat"], a:1, x:"Reflexive Verben → haben."},
+  {t:"ver", q:"Was ___ denn passiert?", o:["ist","hat"], a:0, x:"passieren → sein."},
+  {t:"ver", q:"Wir ___ nach Spanien geflogen.", o:["sind","haben"], a:0, x:"Bewegung von A nach B → sein."},
+  {t:"ver", q:"Ich habe das Problem endlich ___ (verstehen).", a:["verstanden"], x:"Untrennbares ver- → kein ge-."},
+  {t:"ver", q:"Sie hat in Wien Medizin ___ (studieren).", a:["studiert"], x:"-ieren → kein ge-."},
+  {t:"ver", q:"Hast du schon ___ (einkaufen)?", a:["eingekauft"], x:"Trennbar: ein + ge + kauft."},
+  {t:"ver", q:"Er hat mir Blumen ___ (bringen).", a:["gebracht"], x:"Mischverb: bringen – brachte – gebracht."},
+  {t:"ver", q:"Wir haben lange über dich ___ (denken).", a:["nachgedacht","gedacht"], x:"denken – dachte – gedacht."},
+  {t:"ver", q:"Er hat den Brief noch nicht ___ (schreiben).", a:["geschrieben"], x:"schreiben – schrieb – geschrieben."},
+  {t:"ver", q:"Gestern ___ (sein) ich krank.", a:["war"], x:"Präteritum von sein: ich war."},
+  {t:"ver", q:"Als Kind ___ (haben) ich einen Hund.", a:["hatte"], x:"Präteritum von haben: ich hatte."},
+  {t:"ver", q:"Ich ___ (müssen) beim Arzt lange warten.", a:["musste"], x:"Modalverben im Präteritum ohne Umlaut: musste."},
+  {t:"ver", q:"Nach dem Film ___ (gehen) er nach Hause.", a:["ging"], x:"gehen – ging – ist gegangen."},
+  {t:"ver", q:"Sie ___ (arbeiten) zehn Jahre bei Siemens.", a:["arbeitete"], x:"Stamm auf -t → arbeit-e-te."},
+  {t:"ver", q:"Du ___ (kommen) gestern zu spät.", a:["kamst"], x:"Starkes Präteritum: du kamst (-st)."},
+  {t:"ver", q:"Wir ___ (wissen) nichts davon.", a:["wussten"], x:"wissen – wusste – gewusst."},
+  {t:"ver", q:"Nachdem er gegessen ___, ging er schlafen.", o:["hatte","hat","war"], a:0, x:"Plusquamperfekt nach nachdem: hatte gegessen."},
+  {t:"ver", q:"Als wir ankamen, ___ der Zug schon abgefahren.", o:["hatte","war","ist"], a:1, x:"abfahren → sein → Plusquamperfekt: war abgefahren."},
+  {t:"ver", q:"Ich habe gestern länger arbeiten ___.", o:["gemusst","müssen","musste"], a:1, x:"Modalverb + Infinitiv im Perfekt → doppelter Infinitiv."},
+  // Futur
+  {t:"fut", q:"Ich ___ dir morgen beim Umzug helfen.", a:["werde"], x:"Futur I: ich werde + Infinitiv."},
+  {t:"fut", q:"___ du mich heute Abend anrufen?", a:["wirst"], x:"werden: du wirst."},
+  {t:"fut", q:"Laut Wetterbericht ___ es morgen regnen.", a:["wird"], x:"werden: es wird."},
+  {t:"fut", q:"Keine Sorge, ihr ___ die Prüfung schaffen.", a:["werdet"], x:"werden: ihr werdet."},
+  {t:"fut", q:"„Er ist nicht da. Er wird krank sein.“ – Was bedeutet das?", o:["Er ist jetzt wahrscheinlich krank.","Er wird in Zukunft krank.","Er war gestern krank."], a:0, x:"Futur I mit wohl/wahrscheinlich-Bedeutung = Vermutung über jetzt."},
+  {t:"fut", q:"Bis Freitag ___ ich das Projekt beendet haben.", o:["werde","habe","wird"], a:0, x:"Futur II: werde + Partizip II + haben."},
+  {t:"fut", q:"Er ist nicht gekommen. Er wird den Zug verpasst ___.", o:["haben","sein","werden"], a:0, x:"Futur II, verpassen → haben. Vermutung über Vergangenes."},
+  {t:"fut", q:"Sie ist nicht mehr da. Sie wird schon nach Hause gegangen ___.", o:["haben","sein","werden"], a:1, x:"gehen → sein: gegangen sein."},
+  {t:"fut", q:"Welcher Satz ist richtig?", o:["Morgen werde ich früher aufstehen.","Morgen ich werde früher aufstehen.","Morgen werde ich aufstehen früher."], a:0, x:"Verb auf Position 2, Infinitiv ans Ende."},
+  {t:"fut", q:"Ich glaube, dass er morgen ___.", o:["kommen wird","wird kommen","kommt wird"], a:0, x:"Im Nebensatz steht werden ganz am Ende."},
+  {t:"fut", q:"Welche Form passt am besten im Alltag? „Nächste Woche ___ ich nach Wien.“", o:["fliege","flog","bin geflogen"], a:0, x:"Mit Zeitangabe reicht Präsens für die Zukunft."},
+  {t:"fut", q:"Wir ___ wohl länger arbeiten müssen.", a:["werden"], x:"Futur I mit Modalverb: werden … arbeiten müssen."}
+];
+const TOPICS = [["all","Alle"],["end","Adjektivendungen"],["pra","Präsens"],["ver","Vergangenheit"],["fut","Futur"]];
+const ROUND = 15;
+let topic = "all", round = [], qi = 0, score = 0, wrong = [], done = false;
+const box = document.getElementById("quizbox");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = s => s.trim().toLowerCase().replace(/^-+/, "").replace(/[.!?]$/, "").replace(/\s+/g, " ");
+const correctText = q => q.o ? q.o[q.a] : q.a[0];
+const withAnswer = (q, ans, cls) => esc(q.q).replace("___", `<b class="${cls}">${esc(ans)}</b>`);
+
+document.getElementById("topics").innerHTML = TOPICS.map(([k, l]) =>
+  `<button class="chip" data-k="${k}" aria-pressed="${k === topic}">${l}</button>`).join("");
+document.getElementById("topics").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  topic = b.dataset.k;
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.k === topic));
+  startQuiz();
+});
+
+function startQuiz() {
+  const pool = Q.filter(q => topic === "all" || q.t === topic);
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  round = pool.slice(0, ROUND); qi = 0; score = 0; wrong = [];
+  renderQ();
+}
+
+function renderQ() {
+  if (qi >= round.length) return renderEnd();
+  const q = round[qi]; done = false;
+  const gapText = esc(q.q).replace("___", '<span class="gap">…</span>');
+  box.innerHTML = `<div class="qcard">
+    <div class="qmeta"><span>Frage ${qi + 1} von ${round.length}</span><span>${score} richtig</span></div>
+    <div class="bar"><i style="width:${qi / round.length * 100}%"></i></div>
+    <div class="qtext" id="qtext">${gapText}</div>
+    ${q.o
+      ? `<div class="opts">${q.o.map((o, i) => `<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div>`
+      : `<form class="answer" id="ansform"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${q.t === "end" ? "Endung, z. B. en" : "Antwort"}" aria-label="Antwort"><button class="btn" type="submit">Prüfen</button></form>`}
+    <div id="fb"></div>
+  </div>`;
+  if (q.o) box.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => answer(+b.dataset.i)));
+  else {
+    const f = document.getElementById("ansform"), inp = document.getElementById("ans");
+    f.addEventListener("submit", e => { e.preventDefault(); if (done) next(); else if (inp.value.trim()) answer(inp.value); });
+    inp.focus({ preventScroll: true });
+  }
+}
+
+function answer(val) {
+  const q = round[qi]; done = true;
+  const ok = q.o ? val === q.a : q.a.some(a => norm(a) === norm(val));
+  const given = q.o ? q.o[val] : val.trim();
+  if (ok) score++; else wrong.push({ q, given });
+  if (q.o) box.querySelectorAll(".opt").forEach(b => {
+    const i = +b.dataset.i; b.disabled = true;
+    if (i === q.a) b.classList.add("right"); else if (i === val) b.classList.add("wrong");
+  });
+  else { const inp = document.getElementById("ans"); inp.readOnly = true; }
+  document.getElementById("qtext").innerHTML = withAnswer(q, correctText(q), ok ? "e" : "en");
+  document.getElementById("fb").innerHTML = `<div class="fb ${ok ? "ok" : "bad"}">
+      <p>${ok ? '<strong class="okt">Richtig!</strong>' : `<strong class="badt">Leider falsch.</strong> Richtig: <b>${esc(correctText(q))}</b>`}</p>
+      <p class="note">${esc(q.x)}</p>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="nextbtn">${qi + 1 < round.length ? "Weiter" : "Ergebnis"}</button></div>`;
+  const nb = document.getElementById("nextbtn");
+  nb.addEventListener("click", next);
+  if (q.o) nb.focus({ preventScroll: true });
+}
+
+function next() { qi++; renderQ(); }
+
+function renderEnd() {
+  const pct = Math.round(score / round.length * 100);
+  const msg = pct === 100 ? "Perfekt! Alles richtig." : pct >= 80 ? "Sehr gut!" : pct >= 60 ? "Gut, aber schau dir die Fehler an." : "Noch einmal die Tabellen ansehen und dann neu versuchen.";
+  box.innerHTML = `<div class="qcard">
+    <div class="score">${score} / ${round.length}</div>
+    <p>${msg}</p>
+    ${wrong.length ? `<h3>Deine Fehler</h3><ul class="review">${wrong.map(w =>
+      `<li>${withAnswer(w.q, correctText(w.q), "e")}<br><span class="note">Deine Antwort: ${esc(w.given)} · ${esc(w.q.x)}</span></li>`).join("")}</ul>` : ""}
+    <div class="row"><button class="btn" id="again">Neues Quiz</button></div>
+  </div>`;
+  document.getElementById("again").addEventListener("click", startQuiz);
+}
+startQuiz();
+
+/* ---------- Übungen ---------- */
+const act = document.getElementById("actbox");
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const shuffled = arr => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+document.getElementById("acts").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  document.querySelectorAll("#acts .chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+  ({ satz: satzNew, verb: verbNew, tab: tabNew })[b.dataset.a]();
+});
+
+// Satzbau: tap the words in the right order
+const SENT = [
+  { w: ["Gestern","habe","ich","lange","gearbeitet."], x: "Zeitangabe auf Position 1 → Verb auf Position 2, Partizip ans Ende." },
+  { w: ["Morgen","werde","ich","früher","aufstehen."], x: "werden auf Position 2, Infinitiv ans Ende." },
+  { w: ["Ich","rufe","dich","später","an."], x: "Trennbares Verb: Präfix ans Satzende." },
+  { w: ["Ich","glaube,","dass","er","morgen","kommt."], x: "Nebensatz mit dass: Verb ganz am Ende." },
+  { w: ["Wir","bleiben","zu","Hause,","weil","es","regnet."], x: "weil → Verb am Ende des Nebensatzes." },
+  { w: ["Nachdem","er","gegessen","hatte,","ging","er","schlafen."], x: "Nebensatz zuerst → Hauptsatz beginnt mit dem Verb." },
+  { w: ["Kannst","du","mir","bitte","helfen?"], alt: [["Kannst","du","bitte","mir","helfen?"]], x: "Ja/Nein-Frage: Verb auf Position 1, Infinitiv am Ende." },
+  { w: ["Sie","ist","gestern","nach","Berlin","gefahren."], x: "Zeit vor Ort (temporal – lokal), Partizip am Ende." },
+  { w: ["Ich","habe","gestern","arbeiten","müssen."], x: "Perfekt mit Modalverb: doppelter Infinitiv am Ende." },
+  { w: ["Wenn","ich","Zeit","habe,","komme","ich","mit."], x: "Nebensatz auf Position 1 → danach direkt das Verb." },
+  { w: ["Er","wird","den","Zug","verpasst","haben."], x: "Futur II: werden … Partizip II + haben." },
+  { w: ["Weißt","du,","wann","der","Film","anfängt?"], x: "Indirekte Frage: Verb am Ende, trennbares Verb bleibt zusammen." },
+  { w: ["Ich","freue","mich","auf","das","Wochenende."], x: "Reflexivpronomen direkt nach dem Verb." },
+  { w: ["Das","ist","der","Mann,","den","ich","gestern","gesehen","habe."], x: "Relativsatz: konjugiertes Verb ganz am Ende." },
+  { w: ["Obwohl","er","müde","war,","hat","er","weitergearbeitet."], x: "obwohl → Verb am Ende; dann Verb auf Position 1 im Hauptsatz." },
+  { w: ["Ich","hätte","gern","einen","Kaffee."], x: "Höfliche Bitte mit hätte gern." }
+];
+let sCur, sPool, sBuilt, sCount = 0, sRight = 0;
+function satzNew() {
+  let s; do { s = pick(SENT); } while (SENT.length > 1 && s === sCur);
+  sCur = s;
+  let order; do { order = shuffled(s.w.map((w, i) => ({ w, id: i }))); } while (order.map(t => t.w).join(" ") === s.w.join(" "));
+  sPool = order; sBuilt = []; satzDraw();
+}
+function satzDraw(result) {
+  const tok = (t, where) => `<button class="tok" data-id="${t.id}" data-where="${where}">${esc(t.w)}</button>`;
+  act.innerHTML = `<div class="qcard">
+    <div class="qmeta"><span>Bring die Wörter in die richtige Reihenfolge.</span><span>${sRight} / ${sCount} richtig</span></div>
+    <div class="tokens built" aria-label="Dein Satz">${sBuilt.map(t => tok(t, "b")).join("") || '<span class="note">Tippe die Wörter unten an …</span>'}</div>
+    <div class="tokens" aria-label="Wörter">${sPool.map(t => tok(t, "p")).join("")}</div>
+    <div id="sfb">${result || ""}</div>
+    <div class="row">
+      ${result ? '<button class="btn" id="snext">Nächster Satz</button>' : `<button class="btn" id="scheck" ${sPool.length ? "disabled" : ""}>Prüfen</button><button class="btn ghost" id="sreset">Zurücksetzen</button>`}
+    </div></div>`;
+  if (result) { document.getElementById("snext").addEventListener("click", satzNew); return; }
+  act.querySelectorAll(".tok").forEach(b => b.addEventListener("click", () => {
+    const id = +b.dataset.id;
+    if (b.dataset.where === "p") { const i = sPool.findIndex(t => t.id === id); sBuilt.push(sPool.splice(i, 1)[0]); }
+    else { const i = sBuilt.findIndex(t => t.id === id); sPool.push(sBuilt.splice(i, 1)[0]); }
+    satzDraw();
+  }));
+  document.getElementById("sreset").addEventListener("click", () => { sPool = sPool.concat(sBuilt); sBuilt = []; satzDraw(); });
+  document.getElementById("scheck").addEventListener("click", () => {
+    const mine = sBuilt.map(t => t.w).join(" ");
+    const ok = [sCur.w, ...(sCur.alt || [])].some(a => a.join(" ") === mine);
+    sCount++; if (ok) sRight++;
+    satzDraw(`<div class="fb ${ok ? "ok" : "bad"}"><p>${ok ? '<strong class="okt">Richtig!</strong>' : `<strong class="badt">Nicht ganz.</strong> Richtig: <b>${esc(sCur.w.join(" "))}</b>`}</p><p class="note">${esc(sCur.x)}</p></div>`);
+  });
+}
+
+// Verb-Trainer: Präteritum + Perfekt of strong verbs
+let vCur, vStreak = 0, vBest = 0;
+function verbNew() {
+  let v; do { v = pick(VERBS); } while (v === vCur);
+  vCur = v;
+  act.innerHTML = `<div class="qcard">
+    <div class="qmeta"><span>Schreib die Formen für er/sie/es.</span><span>Serie: ${vStreak} · Rekord: ${vBest}</span></div>
+    <div class="big">${esc(v[0])}</div>
+    <form id="vform" class="fields">
+      <label for="vprt">Präteritum <input id="vprt" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="z. B. ging"></label>
+      <label for="vprf">Perfekt <input id="vprf" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="z. B. ist gegangen"></label>
+      <div class="row" style="align-items:end"><button class="btn" type="submit" id="vbtn">Prüfen</button></div>
+    </form>
+    <div id="vfb"></div></div>`;
+  const f = document.getElementById("vform"); let checked = false;
+  document.getElementById("vprt").focus({ preventScroll: true });
+  f.addEventListener("submit", e => {
+    e.preventDefault();
+    if (checked) return verbNew();
+    const a = document.getElementById("vprt"), b = document.getElementById("vprf");
+    const ss = s => norm(s).replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue");
+    const prfOk = v[3].includes("/") ? ["hat", "ist"].map(h => h + v[3].slice(7)) : [v[3]];
+    const okA = ss(a.value) === ss(v[2]);
+    const okB = prfOk.some(p => ss(p) === ss(b.value));
+    a.classList.add(okA ? "right" : "wrong"); b.classList.add(okB ? "right" : "wrong");
+    a.readOnly = b.readOnly = true; checked = true;
+    if (okA && okB) { vStreak++; vBest = Math.max(vBest, vStreak); } else vStreak = 0;
+    document.getElementById("vbtn").textContent = "Nächstes Verb";
+    document.getElementById("vfb").innerHTML = `<div class="fb ${okA && okB ? "ok" : "bad"}"><p>${okA && okB ? '<strong class="okt">Richtig!</strong>' : '<strong class="badt">Nicht ganz.</strong>'} ${esc(v[0])} – er ${esc(v[1])} – ${esc(v[2])} – <b>${esc(v[3])}</b></p></div>`;
+    document.getElementById("vbtn").focus({ preventScroll: true });
+  });
+}
+
+// Endungstabelle: fill all 16 endings
+const TT = {
+  def: { name: "bestimmter Artikel",
+    art: [["der","das","die","die"],["den","das","die","die"],["dem","dem","der","den"],["des","des","der","der"]],
+    end: [["e","e","e","en"],["en","e","e","en"],["en","en","en","en"],["en","en","en","en"]],
+    noun: [["Mann","Kind","Frau","Leute"],["Mann","Kind","Frau","Leute"],["Mann","Kind","Frau","Leuten"],["Mannes","Kindes","Frau","Leute"]],
+    adj: ["neu","alt","nett","jung","klein"] },
+  ind: { name: "ein / kein",
+    art: [["ein","ein","eine","keine"],["einen","ein","eine","keine"],["einem","einem","einer","keinen"],["eines","eines","einer","keiner"]],
+    end: [["er","es","e","en"],["en","es","e","en"],["en","en","en","en"],["en","en","en","en"]],
+    noun: [["Mann","Kind","Frau","Leute"],["Mann","Kind","Frau","Leute"],["Mann","Kind","Frau","Leuten"],["Mannes","Kindes","Frau","Leute"]],
+    adj: ["neu","alt","nett","jung","klein"] },
+  zero: { name: "ohne Artikel",
+    art: [["","","",""],["","","",""],["","","",""],["","","",""]],
+    end: [["er","es","e","e"],["en","es","e","e"],["em","em","er","en"],["en","en","er","er"]],
+    noun: [["Wein","Brot","Milch","Äpfel"],["Wein","Brot","Milch","Äpfel"],["Wein","Brot","Milch","Äpfeln"],["Weins","Brotes","Milch","Äpfel"]],
+    adj: ["gut","frisch","billig","lecker"] }
+};
+let tType = "def";
+function tabNew() {
+  const T = TT[tType], adj = pick(T.adj), cases = ["Nom.","Akk.","Dat.","Gen."];
+  act.innerHTML = `<div class="qcard">
+    <div class="chips" id="ttypes">${Object.entries(TT).map(([k, t]) => `<button class="chip" data-t="${k}" aria-pressed="${k === tType}">${t.name}</button>`).join("")}</div>
+    <p class="note">Trag alle Endungen von <b>${adj}</b> ein (ohne Bindestrich). Mit Tab springst du zum nächsten Feld.</p>
+    <form id="tform"><div class="tbl"><table>
+      <tr><th></th><th>mask.</th><th>neutr.</th><th>fem.</th><th>Plural</th></tr>
+      ${cases.map((c, r) => `<tr><td>${c}</td>${[0,1,2,3].map(g =>
+        `<td class="cell">${T.art[r][g] ? esc(T.art[r][g]) + " " : ""}${adj}<input id="c${r}${g}" data-r="${r}" data-g="${g}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${c} ${["maskulin","neutral","feminin","Plural"][g]}"> ${esc(T.noun[r][g])}</td>`).join("")}</tr>`).join("")}
+    </table></div>
+    <div class="row" style="margin-top:12px"><button class="btn" type="submit" id="tbtn">Prüfen</button><button class="btn ghost" type="button" id="tnew">Neue Tabelle</button></div></form>
+    <div id="tfb"></div></div>`;
+  document.getElementById("ttypes").addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return; tType = b.dataset.t; tabNew();
+  });
+  document.getElementById("tnew").addEventListener("click", tabNew);
+  document.getElementById("tform").addEventListener("submit", e => {
+    e.preventDefault();
+    let right = 0;
+    act.querySelectorAll(".cell input").forEach(inp => {
+      inp.parentElement.querySelector(".fix")?.remove();
+      const want = T.end[inp.dataset.r][inp.dataset.g], ok = norm(inp.value) === want;
+      inp.classList.toggle("right", ok); inp.classList.toggle("wrong", !ok);
+      if (ok) right++; else inp.insertAdjacentHTML("afterend", `<span class="fix">${want}</span>`);
+    });
+    document.getElementById("tfb").innerHTML = `<div class="fb ${right === 16 ? "ok" : "bad"}"><p><strong class="${right === 16 ? "okt" : "badt"}">${right} / 16 richtig.</strong> ${right === 16 ? "Perfekt!" : "Die rote Endung zeigt die richtige Lösung."}</p></div>`;
+  });
+}
+satzNew();
+
+/* ---------- Übersetzung beim Markieren ---------- */
+(() => {
+  const tr = document.getElementById("tr"), src = document.getElementById("trsrc"), out = document.getElementById("trout");
+  const go = document.getElementById("trgo"), lang = document.getElementById("trlang"), auto = document.getElementById("trauto");
+  const samplePromise = window.claude?.use ? window.claude.use("sample") : Promise.resolve(null);
+  let off = false, text = "", context = "", rect = null, ctl = null, inBubble = false, timer = 0;
+  samplePromise.then(s => { if (!s) { off = true; hide(); } });
+
+  try { lang.value = localStorage.getItem("trLang") || "English"; auto.checked = localStorage.getItem("trAuto") === "1"; } catch (e) {}
+  lang.addEventListener("change", () => { try { localStorage.setItem("trLang", lang.value); } catch (e) {} if (text) translate(); });
+  auto.addEventListener("change", () => { try { localStorage.setItem("trAuto", auto.checked ? "1" : "0"); } catch (e) {} });
+
+  function place() {
+    if (!rect) return;
+    const w = tr.offsetWidth, h = tr.offsetHeight, vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    let left = Math.min(Math.max(16, rect.left), vw - w - 16);
+    let top = rect.bottom + 8;
+    if (top + h > vh - 8) top = Math.max(8, rect.top - h - 8);
+    tr.style.left = left + "px"; tr.style.top = top + "px";
+  }
+  function hide() { tr.hidden = true; text = ""; ctl?.abort(); }
+  function show(t, r, ctx) {
+    ctl?.abort();
+    text = t; rect = r; context = ctx;
+    src.textContent = t; out.textContent = "";
+    go.hidden = false; tr.hidden = false; place();
+    if (auto.checked) translate();
+  }
+
+  async function translate() {
+    const sample = await samplePromise;
+    if (!sample) { out.textContent = "Übersetzen ist hier nicht verfügbar."; return; }
+    ctl?.abort(); ctl = new AbortController();
+    const myText = text;
+    go.hidden = true; out.textContent = "Übersetze …"; place();
+    try {
+      const r = await sample.json(
+        `Translate the German word or phrase below into ${lang.value}. It comes from a German grammar cheat sheet; use the context only to pick the right meaning.\n` +
+        `Reply with only JSON: {"translation": string, "note": string}. "note" is at most one short sentence in ${lang.value} (e.g. gender/plural for a noun, infinitive for a verb form, or what a grammar term means); use "" if nothing useful.\n\n` +
+        `Phrase: ${myText}\nContext: ${context}`,
+        { modelTier: "quick", signal: ctl.signal, cache: { gcTime: 86400000 } }
+      );
+      if (myText !== text) return;
+      out.textContent = "";
+      const main = document.createElement("div"); main.textContent = String(r?.translation ?? "");
+      out.append(main);
+      if (r?.note) { const n = document.createElement("div"); n.className = "note"; n.textContent = String(r.note); out.append(n); }
+    } catch (e) {
+      if (e?.code === "cancelled") return;
+      if (["not_granted", "sampling_disabled", "not_declared", "capability_disabled", "capability_removed"].includes(e?.code)) { off = true; hide(); return; }
+      out.textContent = e?.code === "rate_limited" ? "Zu viele Anfragen – versuch es gleich nochmal." : "Übersetzung hat nicht geklappt.";
+      go.hidden = false; go.textContent = "Nochmal";
+    }
+    place();
+  }
+  go.addEventListener("click", () => { go.textContent = "Übersetzen"; translate(); });
+  document.getElementById("trx").addEventListener("click", () => { hide(); window.getSelection()?.removeAllRanges(); });
+
+  tr.addEventListener("pointerdown", () => { inBubble = true; });
+  document.addEventListener("pointerup", () => setTimeout(() => { inBubble = false; }, 0));
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !tr.hidden) hide(); });
+  window.addEventListener("scroll", () => { if (!tr.hidden) hide(); }, { passive: true });
+
+  document.addEventListener("selectionchange", () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (off || inBubble) return;
+      const sel = window.getSelection();
+      const t = sel && !sel.isCollapsed ? sel.toString().replace(/\s+/g, " ").trim() : "";
+      const node = sel?.anchorNode?.nodeType === 1 ? sel.anchorNode : sel?.anchorNode?.parentElement;
+      if (!t || t.length > 300 || !node || !node.closest(".wrap") || node.closest("input, textarea, .tr")) {
+        if (!tr.contains(document.activeElement)) hide();
+        return;
+      }
+      if (t === text && !tr.hidden) return;
+      const box = node.closest("td, li, p, .qtext, .card, .tokens") || node;
+      show(t, sel.getRangeAt(0).getBoundingClientRect(), box.textContent.replace(/\s+/g, " ").trim().slice(0, 300));
+    }, 300);
+  });
+})();
+
+const tabs = [...document.querySelectorAll("nav button")];
+function show(id) {
+  if (!document.getElementById(id)) id = "endungen";
+  tabs.forEach(b => b.setAttribute("aria-selected", b.dataset.tab === id));
+  document.querySelectorAll("section[role=tabpanel]").forEach(s => s.hidden = s.id !== id);
+}
+tabs.forEach(b => b.addEventListener("click", () => {
+  show(b.dataset.tab);
+  try { history.replaceState(null, "", "#" + b.dataset.tab); } catch (e) {}
+}));
+show(location.hash.slice(1));
+</script>
+
+</body>
+</html>
